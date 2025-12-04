@@ -18,6 +18,7 @@ function renderTodo(){
       <span class="${data.done && "line-through"}" >${data.text}</span>
             <div>
                 <button onClick=" togleTodo(${index})"class="p-2 border border-grey-400 rounded-md text-[10px] bg-green-500 hover:bg-green-800">✅</button>
+                <button onClick=" editTodo(${index})"class="p-2 border border-grey-400 rounded-md text-[10px] bg-blue-500 hover:bg-blue-800">🖋</button>
                 <button onClick="deletedTodo(${index})" class="p-2 border border-grey-400 rounded-md text-[10px] bg-red-500 hover:bg-red-800">❌</button>
             </div>
     
@@ -55,7 +56,25 @@ function deletedTodo(index){
 
 }
 
-
+function editTodo(index){
+    const newText = prompt("Edit Todo :" , todos[index].text)
+    if(newText !== null ){
+        const trimmedText= newText.trim();
+    
+    if(trimmedText !== "" && trimmedText !== todos[index].text) {
+        todos[index].text = trimmedText;
+        saveTodo();
+        renderTodo();
+        alert("Edit berhasil!");
+    } else if (trimmedText === todos[index].text){
+        alert("Tidak ada perubahan yang dilakukan");
+    }else {
+        alert("Input tidak boleh diganti")
+    } 
+}else {
+        alert("edit dibatalkan")
+    }
+}
 
 
 
